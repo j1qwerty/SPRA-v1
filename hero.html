@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>spra tech solutions — final hero</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+  --f-unb:'Unbounded',sans-serif;
+  --f-man:'Manrope',sans-serif;
+  --f-mono:'IBM Plex Mono',monospace;
+  --bg:#f1f5f1; --ink:#12201a; --acc:#0f9d6a; --mut:#7f8b83;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-man);overflow-x:hidden}
+::selection{background:var(--acc);color:#fff}
+
+#final{height:330vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.webgl{position:absolute;inset:0;z-index:2}
+.stage{background:radial-gradient(920px 640px at 66% 36%,rgba(15,157,106,.10),transparent 62%),var(--bg)}
+.bgfx{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background-image:linear-gradient(rgba(18,32,26,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(18,32,26,.045) 1px,transparent 1px);
+  background-size:80px 80px;
+  -webkit-mask-image:radial-gradient(ellipse at 58% 42%,#000 25%,transparent 80%);
+  mask-image:radial-gradient(ellipse at 58% 42%,#000 25%,transparent 80%)}
+.ui{position:absolute;inset:0;z-index:3;pointer-events:none;display:flex;flex-direction:column}
+.ui a,.ui .btn{pointer-events:auto}
+.ghost{position:absolute;top:3%;right:-2%;font-family:var(--f-unb);font-weight:800;font-size:clamp(8rem,24vw,23rem);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(18,32,26,.09);z-index:1;pointer-events:none;text-transform:lowercase}
+
+.nav{display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,4vw,56px)}
+.logo{text-decoration:none;color:inherit;font-family:var(--f-unb);font-weight:700;font-size:.95rem;letter-spacing:.04em}
+.logo b{color:var(--acc)}
+.nav-links{display:flex;gap:clamp(14px,2.4vw,34px);list-style:none}
+.nav-links a{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:inherit;opacity:.6;position:relative;padding:4px 0;transition:opacity .3s}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--acc);transition:width .35s}
+.nav-links a:hover{opacity:1}
+.nav-links a:hover::after{width:100%}
+
+.btn{display:inline-flex;align-items:center;gap:.6em;font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.14em;font-size:.76rem;padding:.95em 1.7em;border-radius:100px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,background .3s,color .3s,border-color .3s}
+.btn .ar{transition:transform .3s}
+.btn:hover .ar{transform:translate(3px,-3px)}
+.btn.small{padding:.68em 1.3em;font-size:.66rem}
+.btn-primary{background:var(--acc);color:#fff}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 44px rgba(15,157,106,.32)}
+.btn-ghost{border-color:rgba(18,32,26,.25);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-3px)}
+
+[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.19,.75,.26,1);transition-delay:var(--d,0s)}
+[data-reveal].in{opacity:1;transform:none}
+.wave-text span{display:inline-block;transform:translateY(1.3em);opacity:0;transition:transform .8s cubic-bezier(.16,.8,.24,1),opacity .5s ease}
+.wave-text.in span{transform:translateY(0);opacity:1}
+
+.eyebrow{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--acc);display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.eyebrow::before{content:'';width:36px;height:1px;background:currentColor}
+h1{font-family:var(--f-unb);font-weight:700;line-height:1.06;text-transform:uppercase;font-size:clamp(2rem,5.8vw,5.4rem)}
+h1 .line{display:block}
+h1 .ac{color:var(--acc)}
+.lead{max-width:48ch;margin:20px 0 26px;color:#46554d;line-height:1.75;font-size:clamp(.94rem,1.05vw,1.04rem)}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+
+.cols{flex:1;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:3vw;align-items:end;padding:0 clamp(20px,4vw,56px) clamp(52px,8vh,96px)}
+.layers{display:flex;flex-direction:column;gap:18px;padding-bottom:8px}
+.layer{border-left:2px solid rgba(18,32,26,.15);padding-left:16px;opacity:.35;transition:opacity .5s,transform .5s,border-color .5s}
+.layer b{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.24em;display:block;opacity:.7}
+.layer strong{font-family:var(--f-unb);font-weight:700;font-size:clamp(.88rem,1.25vw,1.1rem);text-transform:uppercase;display:block;margin:4px 0 2px}
+.layer span{font-size:.82rem;color:var(--mut)}
+.layer.on{opacity:1;border-color:var(--acc);transform:translateX(8px)}
+.layer.on strong{color:var(--acc)}
+.right{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+.right .cta-row{justify-content:flex-end}
+.waveline{width:170px;height:16px;overflow:hidden;position:relative;margin-top:34px;color:var(--acc)}
+.waveline svg{position:absolute;top:0;left:0;width:200%;height:100%;animation:wl 2.6s linear infinite}
+.waveline path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+@keyframes wl{to{transform:translateX(-50%)}}
+
+.bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding:0 clamp(20px,4vw,56px) clamp(20px,3vh,36px)}
+.stats{display:flex;gap:clamp(20px,3.5vw,58px);flex-wrap:wrap}
+.stat b{display:block;font-family:var(--f-unb);font-weight:700;font-size:clamp(1.1rem,1.8vw,1.6rem)}
+.stat span{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;opacity:.55}
+.hint{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:10px}
+.eq{display:flex;gap:3px;align-items:flex-end;height:20px}
+.eq i{width:4px;height:100%;background:var(--acc);transform-origin:bottom;animation:eq .85s ease-in-out infinite alternate;border-radius:2px}
+.eq i:nth-child(2){animation-delay:.12s}.eq i:nth-child(3){animation-delay:.24s}
+.eq i:nth-child(4){animation-delay:.36s}.eq i:nth-child(5){animation-delay:.48s}
+@keyframes eq{from{transform:scaleY(.18)}to{transform:scaleY(1)}}
+.pct-wrap{display:flex;align-items:center;gap:12px;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.2em;color:var(--acc)}
+.pct-bar{width:120px;height:2px;background:rgba(18,32,26,.14);position:relative;overflow:hidden}
+.pct-bar i{position:absolute;top:0;left:0;height:100%;width:0;background:var(--acc)}
+
+.hud{position:absolute;font-family:var(--f-mono);font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;z-index:4;pointer-events:none;line-height:2;opacity:.55}
+.hud.tl{top:90px;left:clamp(20px,4vw,56px)}
+.hud.tr{top:90px;right:clamp(20px,4vw,56px);text-align:right}
+.exp{position:absolute;top:96px;right:clamp(18px,4vw,52px);writing-mode:vertical-rl;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.34em;text-transform:uppercase;z-index:4;pointer-events:none;opacity:.5;margin-top:120px}
+
+.foot{padding:46px clamp(20px,4vw,56px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--f-mono);font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);border-top:1px solid rgba(18,32,26,.12)}
+.noise{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:280px}
+.cursor{display:none}
+@media(pointer:fine){
+  .cursor{display:block;position:fixed;top:0;left:0;width:34px;height:34px;border:1.5px solid var(--ink);border-radius:50%;pointer-events:none;z-index:99;transform:translate(-50%,-50%);opacity:0;transition:width .25s,height .25s,opacity .3s}
+  .cursor.on{opacity:.5}
+  .cursor.big{width:60px;height:60px}
+}
+@media(max-width:900px){
+  #final{height:240vh}
+  .nav-links,.hud,.exp{display:none}
+  .cols{grid-template-columns:1fr}
+  .right{align-items:flex-start;text-align:left}
+  .right .cta-row{justify-content:flex-start}
+  .layers{flex-direction:row;flex-wrap:wrap;gap:12px}
+  .ghost{font-size:36vw;top:auto;bottom:38%}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+}
+</style>
+</head>
+<body>
+
+<section id="final">
+  <div class="stage">
+    <div class="bgfx"></div>
+    <span class="ghost">spra</span>
+
+    <div class="ui">
+      <header class="nav" data-reveal>
+        <a class="logo" href="#">spra<b>*</b>tech</a>
+        <ul class="nav-links">
+          <li><a href="#">Work</a></li><li><a href="#">Services</a></li><li><a href="#">Company</a></li>
+        </ul>
+        <a href="#" class="btn btn-primary small">Start a project <span class="ar">↗</span></a>
+      </header>
+
+      <div class="cols">
+        <div class="layers" data-reveal>
+          <div class="layer"><b>LAYER 01</b><strong>Infrastructure</strong><span>metal to mesh</span></div>
+          <div class="layer"><b>LAYER 02</b><strong>Data</strong><span>pipes &amp; lakes</span></div>
+          <div class="layer"><b>LAYER 03</b><strong>Services</strong><span>APIs that hold</span></div>
+          <div class="layer"><b>LAYER 04</b><strong>Experience</strong><span>the human edge</span></div>
+        </div>
+
+        <div class="right">
+          <p class="eyebrow" data-reveal>spra tech solutions — final cut</p>
+          <h1>
+            <span class="line wave-text">Every layer,</span>
+            <span class="line wave-text">every wave,</span>
+            <span class="line wave-text ac">one pulse.</span>
+          </h1>
+          <p class="lead" data-reveal style="--d:.25s">A rippling field of 7,921 nodes carries seven circuit-etched layers. Scroll — the stack unfolds out of the wave. That's how we build software: everything moving as one.</p>
+          <div class="cta-row" data-reveal style="--d:.35s">
+            <a href="#" class="btn btn-primary">Start the build <span class="ar">↗</span></a>
+            <a href="#" class="btn btn-ghost">Layer by layer</a>
+          </div>
+          <span class="waveline" data-reveal style="--d:.45s">
+            <svg viewBox="0 0 720 16"><path d="M0 8 Q11 0 22.5 8 T45 8 T67.5 8 T90 8 T112.5 8 T135 8 T157.5 8 T180 8 T202.5 8 T225 8 T247.5 8 T270 8 T292.5 8 T315 8 T337.5 8 T360 8 T382.5 8 T405 8 T427.5 8 T450 8 T472.5 8 T495 8 T517.5 8 T540 8 T562.5 8 T585 8 T607.5 8 T630 8 T652.5 8 T675 8 T697.5 8 T720 8"/></svg>
+          </span>
+        </div>
+      </div>
+
+      <div class="bottom">
+        <div class="stats" data-reveal>
+          <div class="stat"><b>07</b><span>layers etched</span></div>
+          <div class="stat"><b>7,921</b><span>field nodes</span></div>
+          <div class="stat"><b>99.98%</b><span>uptime</span></div>
+        </div>
+        <div class="hint" data-reveal>
+          scroll — the stack rises
+          <span class="eq"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div class="pct-wrap" data-reveal>
+          DEPTH
+          <span class="pct-bar"><i class="js-fill"></i></span>
+          <span class="js-num">000%</span>
+        </div>
+      </div>
+    </div>
+
+    <span class="hud tl" data-reveal>FIELD 88×88 — 7,921 DOTS<br>AMPLITUDE: LIVE</span>
+    <span class="hud tr" data-reveal>STACK ×7 — CIRCUITS ETCHED<br>VIAS: CONNECTED</span>
+    <span class="exp">final — field + stack</span>
+  </div>
+</section>
+
+<footer class="foot">
+  <span>© <span id="yr"></span> spra tech solutions</span>
+  <span>field + stack — one pulse</span>
+</footer>
+
+<div class="noise"></div>
+<div class="cursor"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+"use strict";
+const MOTION = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const ease=p=>p*p*(3-2*p);
+const lerp=(a,b,t)=>a+(b-a)*t;
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296}}
+
+/* ---------- wave headline split ---------- */
+document.querySelectorAll('.wave-text').forEach(el=>{
+  const txt=el.textContent; el.setAttribute('aria-label',txt); el.textContent='';
+  [...txt].forEach(ch=>{
+    const s=document.createElement('span');
+    s.textContent=ch===' '?'\u00A0':ch;
+    el.appendChild(s);
+  });
+});
+
+let mx=0,my=0,tmx=0,tmy=0;
+window.addEventListener('pointermove',e=>{
+  tmx=(e.clientX/innerWidth-.5)*2; tmy=(e.clientY/innerHeight-.5)*2;
+},{passive:true});
+
+/* ---------- circuit texture generator ---------- */
+function circuitTexture(seed){
+  const s=512,c=document.createElement('canvas'); c.width=c.height=s;
+  const x=c.getContext('2d'), rnd=mulberry32(seed), step=s/8;
+  x.clearRect(0,0,s,s);
+  // faint grid dots
+  x.fillStyle='rgba(18,32,26,.16)';
+  for(let gx=0;gx<8;gx++)for(let gy=0;gy<8;gy++){
+    x.beginPath(); x.arc((gx+.5)*step,(gy+.5)*step,1.6,0,7); x.fill();
+  }
+  // traces with pads
+  for(let k=0;k<13;k++){
+    let px=(Math.floor(rnd()*8)+.5)*step, py=(Math.floor(rnd()*8)+.5)*step;
+    x.strokeStyle='rgba(13,59,44,.85)'; x.lineWidth=3; x.lineCap='round'; x.lineJoin='round';
+    x.beginPath(); x.moveTo(px,py);
+    const segs=3+Math.floor(rnd()*4);
+    for(let sg=0;sg<segs;sg++){
+      const len=(1+Math.floor(rnd()*3))*step*(rnd()<.5?-1:1);
+      if(rnd()<.5) px=clamp(px+len,step/2,s-step/2); else py=clamp(py+len,step/2,s-step/2);
+      x.lineTo(px,py);
+    }
+    x.stroke();
+    x.fillStyle='#0f9d6a';
+    x.beginPath(); x.arc(px,py,5,0,7); x.fill();
+    x.strokeStyle='rgba(15,157,106,.5)'; x.lineWidth=2;
+    x.beginPath(); x.arc(px,py,10,0,7); x.stroke();
+  }
+  // 2D chip footprints with pins
+  for(let k=0;k<3;k++){
+    const w=step*(1.1+rnd()*.9), h=step*(.7+rnd()*.7);
+    const cx=rnd()*(s-w-step)+step/2, cy=rnd()*(s-h-step)+step/2;
+    x.fillStyle='rgba(15,157,106,.13)'; x.fillRect(cx,cy,w,h);
+    x.strokeStyle='rgba(18,32,26,.7)'; x.lineWidth=2.5; x.strokeRect(cx,cy,w,h);
+    x.lineWidth=2;
+    const pins=Math.floor(w/12);
+    for(let pi=1;pi<pins;pi++){
+      const px2=cx+pi*(w/pins);
+      x.beginPath(); x.moveTo(px2,cy); x.lineTo(px2,cy-7); x.stroke();
+      x.beginPath(); x.moveTo(px2,cy+h); x.lineTo(px2,cy+h+7); x.stroke();
+    }
+  }
+  const t=new THREE.CanvasTexture(c);
+  t.anisotropy=8;
+  return t;
+}
+
+/* ---------- scene ---------- */
+const sec=document.getElementById('final'), stage=sec.querySelector('.stage');
+const h1=sec.querySelector('h1');
+const scene=new THREE.Scene(); scene.fog=new THREE.Fog(0xf1f5f1,12,36);
+const cam=new THREE.PerspectiveCamera(46,1,.1,120);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));
+renderer.domElement.className='webgl';
+stage.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0xd8e4da,1.0));
+const dir=new THREE.DirectionalLight(0xffffff,.8); dir.position.set(-5,9,6); scene.add(dir);
+
+/* --- dot wave field (V1 waves, as dots) --- */
+const dGeo=new THREE.PlaneGeometry(60,60,88,88); dGeo.rotateX(-Math.PI/2);
+const dPos=dGeo.attributes.position, dCount=dPos.count;
+const dCol=new Float32Array(dCount*3);
+dGeo.setAttribute('color',new THREE.BufferAttribute(dCol,3));
+scene.add(new THREE.Points(dGeo,new THREE.PointsMaterial({size:.055,vertexColors:true,transparent:true,opacity:.95,depthWrite:false})));
+const cBase=new THREE.Color(0xc3cfc6), cPeak=new THREE.Color(0x0f9d6a), cTmp=new THREE.Color();
+
+function fieldWave(x,z,t,e){
+  const d=Math.sqrt(x*x+z*z);
+  return Math.sin(x*.5+t*1.4)+Math.cos(z*.45-t*1.1)+Math.sin((x+z)*.32+t*.7)
+       + Math.sin(d*.7-t*1.9)*(.5+e*1.3)*Math.exp(-d*.09);
+}
+
+/* --- the stack (V3 model, upgraded) --- */
+const stack=new THREE.Group(); stack.position.y=2.3; scene.add(stack);
+const L=7, layers=[], cA=new THREE.Color(0xcfd9d2), cB=new THREE.Color(0x0f9d6a);
+
+function layerWave(x,z,t,i,e){
+  const amp=(.5+e*.45)*.24;
+  return Math.sin(x*.85+t*1.25+i*.75)*amp*.55 + Math.cos(z*.75-t*1.05+i*.55)*amp*.45;
+}
+function layerY(i,e){ return (i-3)*(.4+e*.62); }
+
+for(let i=0;i<L;i++){
+  const g=new THREE.PlaneGeometry(5.6,5.6,36,36); g.rotateX(-Math.PI/2);
+  const base=new THREE.Mesh(g,new THREE.MeshStandardMaterial({
+    color:cA.clone().lerp(cB,i/(L-1)),transparent:true,opacity:.55,
+    side:THREE.DoubleSide,roughness:.8,metalness:0,depthWrite:false
+  }));
+  base.renderOrder=i*2;
+  const overlay=new THREE.Mesh(g,new THREE.MeshBasicMaterial({
+    map:circuitTexture(100+i*37),transparent:true,opacity:.9,
+    side:THREE.DoubleSide,depthWrite:false
+  }));
+  overlay.position.y=.02; overlay.renderOrder=i*2+1;
+  base.add(overlay);
+  stack.add(base); layers.push(base);
+}
+
+/* 3D chips riding the layers */
+const chips=[];
+const chipGeo=new THREE.BoxGeometry(.5,.14,.34);
+const chipInk=new THREE.MeshStandardMaterial({color:0x12201a,roughness:.4,metalness:.3});
+const chipAcc=new THREE.MeshStandardMaterial({color:0x0f9d6a,roughness:.35,metalness:.2,emissive:0x0f9d6a,emissiveIntensity:.25});
+[1,2,3,4,5].forEach(li=>{
+  const rnd=mulberry32(li*99);
+  for(let k=0;k<2;k++){
+    const m=new THREE.Mesh(chipGeo, k===1&&li===3 ? chipAcc : chipInk);
+    const cx=(rnd()-.5)*3.6, cz=(rnd()-.5)*3.6;
+    m.position.set(cx,0,cz); m.rotation.y=rnd()*Math.PI;
+    stack.add(m); chips.push({m,x:cx,z:cz,li});
+  }
+});
+
+/* vias — light lines stitching layers together */
+const VK=16, vPos=new Float32Array(VK*6), vMeta=[];
+const rndV=mulberry32(7);
+for(let k=0;k<VK;k++){
+  const vx=(rndV()-.5)*4.4, vz=(rndV()-.5)*4.4, a=Math.floor(rndV()*6);
+  vMeta.push({x:vx,z:vz,a,b:a+1});
+}
+const vGeo=new THREE.BufferGeometry();
+vGeo.setAttribute('position',new THREE.BufferAttribute(vPos,3));
+stack.add(new THREE.LineSegments(vGeo,new THREE.LineBasicMaterial({color:0x0f9d6a,transparent:true,opacity:.5})));
+
+/* pulse beacon on top */
+const beacon=new THREE.Mesh(new THREE.IcosahedronGeometry(.16,1),
+  new THREE.MeshStandardMaterial({color:0x0f9d6a,emissive:0x0f9d6a,emissiveIntensity:.9,roughness:.3}));
+stack.add(beacon);
+
+/* ---------- UI refs ---------- */
+const lis=[...sec.querySelectorAll('.layer')];
+const fill=sec.querySelector('.js-fill'), num=sec.querySelector('.js-num');
+let lastIdx=-1;
+
+/* ---------- frame update ---------- */
+function update(t,p){
+  const e=ease(p);
+
+  // dot field
+  for(let i=0;i<dCount;i++){
+    const x=dPos.getX(i), z=dPos.getZ(i);
+    const w=fieldWave(x,z,t,e);
+    dPos.setY(i,w*(.35+e*.75));
+    const n=clamp((w+4)/8,0,1);
+    cTmp.copy(cBase).lerp(cPeak,Math.pow(n,1.6));
+    dCol[i*3]=cTmp.r; dCol[i*3+1]=cTmp.g; dCol[i*3+2]=cTmp.b;
+  }
+  dPos.needsUpdate=true; dGeo.attributes.color.needsUpdate=true;
+
+  // stack layers ripple + spread
+  for(let i=0;i<L;i++){
+    const arr=layers[i].geometry.attributes.position;
+    for(let j=0;j<arr.count;j++){
+      arr.array[j*3+1]=layerWave(arr.getX(j),arr.getZ(j),t,i,e);
+    }
+    arr.needsUpdate=true;
+    layers[i].position.y=layerY(i,e);
+    layers[i].material.opacity=.5+e*.25;
+  }
+  stack.rotation.y=t*.06+e*.85;
+
+  // chips stick to their layer surface
+  chips.forEach(c=>{
+    c.m.position.y=layerY(c.li,e)+layerWave(c.x,c.z,t,c.li,e)+.1;
+  });
+
+  // vias stretch between layers
+  for(let k=0;k<VK;k++){
+    const v=vMeta[k];
+    const ya=layerY(v.a,e)+layerWave(v.x,v.z,t,v.a,e);
+    const yb=layerY(v.b,e)+layerWave(v.x,v.z,t,v.b,e);
+    vPos[k*6]=v.x; vPos[k*6+1]=ya; vPos[k*6+2]=v.z;
+    vPos[k*6+3]=v.x; vPos[k*6+4]=yb; vPos[k*6+5]=v.z;
+  }
+  vGeo.attributes.position.needsUpdate=true;
+
+  // beacon pulses
+  beacon.position.y=layerY(6,e)+layerWave(0,0,t,6,e)+.34;
+  beacon.scale.setScalar(1+Math.sin(t*2.4)*.18);
+  beacon.rotation.y=t*.8;
+
+  // camera flyover (V1 style)
+  cam.position.set(mx*.8, lerp(9,3.2,e), lerp(13.5,7.6,e));
+  cam.lookAt(0, lerp(1.2,2.3,e), 0);
+
+  // layer list + depth readout
+  const idx=Math.min(3,Math.floor(e*3.999));
+  if(idx!==lastIdx){ lis.forEach((li,i)=>li.classList.toggle('on',i===idx)); lastIdx=idx; }
+  fill.style.width=(e*100)+'%';
+  num.textContent=String(Math.round(e*100)).padStart(3,'0')+'%';
+
+  // headline surface ripple
+  if(MOTION && h1.classList.contains('ready')){
+    const f=clamp(performance.now()/1000-(+h1.dataset.rt||0),0,1);
+    if(f>0){
+      const chars=h1.querySelectorAll('.wave-text span');
+      for(let i=0;i<chars.length;i++){
+        chars[i].style.transform='translate3d(0,'+(Math.sin(t*2.3+i*.38)*3.5*f).toFixed(2)+'px,0)';
+      }
+    }
+  }
+}
+
+/* ---------- loop / resize ---------- */
+const clock=new THREE.Clock();
+(function tick(){
+  const t=clock.getElapsedTime()*(MOTION?1:.12);
+  mx+=(tmx-mx)*.05; my+=(tmy-my)*.05;
+  const travel=sec.offsetHeight-innerHeight;
+  const p=clamp(-sec.getBoundingClientRect().top/travel,0,1);
+  update(t,p);
+  renderer.render(scene,cam);
+  requestAnimationFrame(tick);
+})();
+
+function resize(){
+  const w=stage.clientWidth,h=stage.clientHeight;
+  renderer.setSize(w,h); cam.aspect=w/h; cam.updateProjectionMatrix();
+}
+window.addEventListener('resize',resize); resize();
+
+/* ---------- reveals ---------- */
+const io=new IntersectionObserver(es=>es.forEach(en=>{
+  if(en.isIntersecting){
+    en.target.classList.add('in');
+    if(en.target.classList.contains('wave-text')){
+      const spans=en.target.querySelectorAll('span');
+      spans.forEach((s,i)=>s.style.transitionDelay=(i*.035)+'s');
+      setTimeout(()=>{h1.classList.add('ready'); h1.dataset.rt=performance.now()/1000;},900+spans.length*35);
+    }
+    io.unobserve(en.target);
+  }
+}),{threshold:.15});
+document.querySelectorAll('[data-reveal],.wave-text').forEach(el=>io.observe(el));
+
+/* ---------- misc chrome ---------- */
+document.getElementById('yr').textContent=new Date().getFullYear();
+const cur=document.querySelector('.cursor');
+if(matchMedia('(pointer:fine)').matches){
+  document.addEventListener('pointermove',e=>{
+    cur.style.left=e.clientX+'px'; cur.style.top=e.clientY+'px'; cur.classList.add('on');
+  },{passive:true});
+  document.querySelectorAll('a,button').forEach(el=>{
+    el.addEventListener('pointerenter',()=>cur.classList.add('big'));
+    el.addEventListener('pointerleave',()=>cur.classList.remove('big'));
+  });
+}
+})();
+</script>
+</body>
+</html>
