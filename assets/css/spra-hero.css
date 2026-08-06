@@ -1,15 +1,15 @@
-/* ==============================================================
-   Header overrides for the light hero — the old dark banner used
+﻿/* ==============================================================
+   Header overrides for the light hero â€” the old dark banner used
    white nav text/logo; over #f1f5f1 those become invisible, so the
    top-of-page (non-sticked) navbar goes dark ink like hero.html.
    ============================================================== */
 nav.navbar.validnavs.navbar-theme-secodnary:not(.sticked) a,
 nav.navbar.validnavs.navbar-theme-secodnary:not(.sticked) .navbar-nav > li > a {
-	color: var(--ink, #12201a);
+	color: var(--ink, #0e2769);
 }
 
 nav.navbar.validnavs.navbar-theme-secodnary:not(.sticked) .navbar-toggle i {
-	color: var(--ink, #12201a);
+	color: var(--ink, #0e2769);
 }
 
 nav.navbar.validnavs.navbar-theme-secodnary:not(.sticked) .logo-display {
@@ -21,7 +21,7 @@ nav.navbar.validnavs.navbar-theme-secodnary:not(.sticked) .logo-scrolled {
 }
 
 /* ==============================================================
-   SPRA 3D Hero — ported from hero.html (design source)
+   SPRA 3D Hero â€” ported from hero.html (design source)
    Scoped under #spra-hero so it cannot leak into the rest of the
    existing theme (style.css / validnavs.css / variant.css).
    ============================================================== */
@@ -29,14 +29,14 @@ nav.navbar.validnavs.navbar-theme-secodnary:not(.sticked) .logo-scrolled {
 	--f-unb: 'Unbounded', sans-serif;
 	--f-man: 'Manrope', sans-serif;
 	--f-mono: 'IBM Plex Mono', monospace;
-	--bg: #f1f5f1;
-	--ink: #12201a;
-	--acc: #0f9d6a;
-	--mut: #7f8b83;
+	--bg: #f5f8ff;
+	--ink: #0e2769;
+	--acc: #1351d8;
+	--mut: #6b7fa3;
 	height: 330vh;
 	position: relative;
 	margin-top: -95px;
-	background: radial-gradient(920px 640px at 66% 36%, rgba(15, 157, 106, .10), transparent 62%), var(--bg);
+	background: radial-gradient(920px 640px at 66% 36%, rgba(19, 81, 216, .08), transparent 62%), var(--bg);
 	color: var(--ink);
 	font-family: var(--f-man);
 }
@@ -61,7 +61,7 @@ nav.navbar.validnavs.navbar-theme-secodnary:not(.sticked) .logo-scrolled {
 	inset: 0;
 	z-index: 1;
 	pointer-events: none;
-	background-image: linear-gradient(rgba(18, 32, 26, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(18, 32, 26, .045) 1px, transparent 1px);
+	background-image: linear-gradient(rgba(14, 39, 105, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(14, 39, 105, .045) 1px, transparent 1px);
 	background-size: 80px 80px;
 	-webkit-mask-image: radial-gradient(ellipse at 58% 42%, #000 25%, transparent 80%);
 	mask-image: radial-gradient(ellipse at 58% 42%, #000 25%, transparent 80%);
@@ -84,13 +84,13 @@ nav.navbar.validnavs.navbar-theme-secodnary:not(.sticked) .logo-scrolled {
 #spra-hero .ghost {
 	position: absolute;
 	top: 3%;
-	right: -2%;
+	left: 1%;
 	font-family: var(--f-unb);
 	font-weight: 800;
-	font-size: clamp(8rem, 24vw, 23rem);
+	font-size: clamp(8rem, 24vw, 21rem);
 	line-height: 1;
 	color: transparent;
-	-webkit-text-stroke: 1px rgba(18, 32, 26, .09);
+	-webkit-text-stroke: 1px rgba(14, 39, 105, .09);
 	z-index: 1;
 	pointer-events: none;
 	text-transform: lowercase;
@@ -141,11 +141,11 @@ nav.navbar.validnavs.navbar-theme-secodnary:not(.sticked) .logo-scrolled {
 #spra-hero .btn-primary:hover {
 	background: var(--acc);
 	transform: translateY(-3px);
-	box-shadow: 0 16px 44px rgba(15, 157, 106, .32) !important;
+	box-shadow: 0 16px 44px rgba(19, 81, 216, .32) !important;
 }
 
 #spra-hero .btn-ghost {
-	border-color: rgba(18, 32, 26, .25);
+	border-color: rgba(14, 39, 105, .25);
 	color: var(--ink);
 }
 
@@ -219,7 +219,7 @@ nav.navbar.validnavs.navbar-theme-secodnary:not(.sticked) .logo-scrolled {
 #spra-hero .lead {
 	max-width: 48ch;
 	margin: 20px 0 26px;
-	color: #46554d;
+	color: #4a628f;
 	line-height: 1.75;
 	font-size: clamp(.94rem, 1.05vw, 1.04rem);
 }
@@ -254,7 +254,7 @@ nav.navbar.validnavs.navbar-theme-secodnary:not(.sticked) .logo-scrolled {
 }
 
 #spra-hero .layer {
-	border-left: 2px solid rgba(18, 32, 26, .15);
+	border-left: 2px solid rgba(14, 39, 105, .15);
 	padding-left: 16px;
 	opacity: .35;
 	transition: opacity .5s, transform .5s, border-color .5s;
@@ -431,7 +431,7 @@ nav.navbar.validnavs.navbar-theme-secodnary:not(.sticked) .logo-scrolled {
 #spra-hero .pct-bar {
 	width: 120px;
 	height: 2px;
-	background: rgba(18, 32, 26, .14);
+	background: rgba(14, 39, 105, .14);
 	position: relative;
 	overflow: hidden;
 }

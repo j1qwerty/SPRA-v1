@@ -1,5 +1,5 @@
-/* ==============================================================
-   SPRA 3D Hero — WebGL wave + stack (ported from hero.html)
+﻿/* ==============================================================
+   SPRA 3D Hero â€” WebGL wave + stack (ported from hero.html)
    Targets #spra-hero on the production page.
    ============================================================== */
 (function () {
@@ -44,13 +44,13 @@
         c.width = c.height = s;
         var x = c.getContext('2d'), rnd = mulberry32(seed), step = s / 8;
         x.clearRect(0, 0, s, s);
-        x.fillStyle = 'rgba(18,32,26,.16)';
+        x.fillStyle = 'rgba(14,39,105,.16)';
         for (var gx = 0; gx < 8; gx++) for (var gy = 0; gy < 8; gy++) {
             x.beginPath(); x.arc((gx + .5) * step, (gy + .5) * step, 1.6, 0, 7); x.fill();
         }
         for (var k = 0; k < 13; k++) {
             var px = (Math.floor(rnd() * 8) + .5) * step, py = (Math.floor(rnd() * 8) + .5) * step;
-            x.strokeStyle = 'rgba(13,59,44,.85)'; x.lineWidth = 3; x.lineCap = 'round'; x.lineJoin = 'round';
+            x.strokeStyle = 'rgba(14,39,105,.85)'; x.lineWidth = 3; x.lineCap = 'round'; x.lineJoin = 'round';
             x.beginPath(); x.moveTo(px, py);
             var segs = 3 + Math.floor(rnd() * 4);
             for (var sg = 0; sg < segs; sg++) {
@@ -59,16 +59,16 @@
                 x.lineTo(px, py);
             }
             x.stroke();
-            x.fillStyle = '#0f9d6a';
+            x.fillStyle = '#1351d8';
             x.beginPath(); x.arc(px, py, 5, 0, 7); x.fill();
-            x.strokeStyle = 'rgba(15,157,106,.5)'; x.lineWidth = 2;
+            x.strokeStyle = 'rgba(19,81,216,.5)'; x.lineWidth = 2;
             x.beginPath(); x.arc(px, py, 10, 0, 7); x.stroke();
         }
         for (var c2 = 0; c2 < 3; c2++) {
             var w = step * (1.1 + rnd() * .9), h = step * (.7 + rnd() * .7);
             var cx = rnd() * (s - w - step) + step / 2, cy = rnd() * (s - h - step) + step / 2;
-            x.fillStyle = 'rgba(15,157,106,.13)'; x.fillRect(cx, cy, w, h);
-            x.strokeStyle = 'rgba(18,32,26,.7)'; x.lineWidth = 2.5; x.strokeRect(cx, cy, w, h);
+            x.fillStyle = 'rgba(19,81,216,.13)'; x.fillRect(cx, cy, w, h);
+            x.strokeStyle = 'rgba(14,39,105,.7)'; x.lineWidth = 2.5; x.strokeRect(cx, cy, w, h);
             x.lineWidth = 2;
             var pins = Math.floor(w / 12);
             for (var pi = 1; pi < pins; pi++) {
@@ -84,14 +84,14 @@
 
     /* ---------- scene ---------- */
     var scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(0xf1f5f1, 12, 36);
+    scene.fog = new THREE.Fog(0xf5f8ff, 12, 36);
     var cam = new THREE.PerspectiveCamera(46, 1, .1, 120);
     var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 1.8));
     renderer.domElement.className = 'webgl';
     stage.appendChild(renderer.domElement);
 
-    scene.add(new THREE.HemisphereLight(0xffffff, 0xd8e4da, 1.0));
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xdfe7f7, 1.0));
     var dir = new THREE.DirectionalLight(0xffffff, .8);
     dir.position.set(-5, 9, 6);
     scene.add(dir);
@@ -103,7 +103,7 @@
     var dCol = new Float32Array(dCount * 3);
     dGeo.setAttribute('color', new THREE.BufferAttribute(dCol, 3));
     scene.add(new THREE.Points(dGeo, new THREE.PointsMaterial({ size: .055, vertexColors: true, transparent: true, opacity: .95, depthWrite: false })));
-    var cBase = new THREE.Color(0xc3cfc6), cPeak = new THREE.Color(0x0f9d6a), cTmp = new THREE.Color();
+    var cBase = new THREE.Color(0xb8c6e2), cPeak = new THREE.Color(0x1351d8), cTmp = new THREE.Color();
 
     function fieldWave(x, z, t, e) {
         var d = Math.sqrt(x * x + z * z);
@@ -115,7 +115,7 @@
     var stack = new THREE.Group();
     stack.position.y = 2.3;
     scene.add(stack);
-    var L = 7, layers = [], cA = new THREE.Color(0xcfd9d2), cB = new THREE.Color(0x0f9d6a);
+    var L = 7, layers = [], cA = new THREE.Color(0xccd8f0), cB = new THREE.Color(0x1351d8);
 
     function layerWave(x, z, t, i, e) {
         var amp = (.5 + e * .45) * .24;
@@ -145,8 +145,8 @@
     /* 3D chips riding the layers */
     var chips = [];
     var chipGeo = new THREE.BoxGeometry(.5, .14, .34);
-    var chipInk = new THREE.MeshStandardMaterial({ color: 0x12201a, roughness: .4, metalness: .3 });
-    var chipAcc = new THREE.MeshStandardMaterial({ color: 0x0f9d6a, roughness: .35, metalness: .2, emissive: 0x0f9d6a, emissiveIntensity: .25 });
+    var chipInk = new THREE.MeshStandardMaterial({ color: 0x0e2769, roughness: .4, metalness: .3 });
+    var chipAcc = new THREE.MeshStandardMaterial({ color: 0x1351d8, roughness: .35, metalness: .2, emissive: 0x1351d8, emissiveIntensity: .25 });
     [1, 2, 3, 4, 5].forEach(function (li) {
         var rnd = mulberry32(li * 99);
         for (var k = 0; k < 2; k++) {
@@ -159,7 +159,7 @@
         }
     });
 
-    /* vias — light lines stitching layers together */
+    /* vias â€” light lines stitching layers together */
     var VK = 16, vPos = new Float32Array(VK * 6), vMeta = [];
     var rndV = mulberry32(7);
     for (var v = 0; v < VK; v++) {
@@ -168,11 +168,11 @@
     }
     var vGeo = new THREE.BufferGeometry();
     vGeo.setAttribute('position', new THREE.BufferAttribute(vPos, 3));
-    stack.add(new THREE.LineSegments(vGeo, new THREE.LineBasicMaterial({ color: 0x0f9d6a, transparent: true, opacity: .5 })));
+    stack.add(new THREE.LineSegments(vGeo, new THREE.LineBasicMaterial({ color: 0x1351d8, transparent: true, opacity: .5 })));
 
     /* pulse beacon on top */
     var beacon = new THREE.Mesh(new THREE.IcosahedronGeometry(.16, 1),
-        new THREE.MeshStandardMaterial({ color: 0x0f9d6a, emissive: 0x0f9d6a, emissiveIntensity: .9, roughness: .3 }));
+        new THREE.MeshStandardMaterial({ color: 0x1351d8, emissive: 0x1351d8, emissiveIntensity: .9, roughness: .3 }));
     stack.add(beacon);
 
     /* ---------- UI refs ---------- */
