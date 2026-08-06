@@ -1,0 +1,547 @@
+/* ==============================================================
+   Header overrides for the light hero — the old dark banner used
+   white nav text/logo; over #f1f5f1 those become invisible, so the
+   top-of-page (non-sticked) navbar goes dark ink like hero.html.
+   ============================================================== */
+nav.navbar.validnavs.navbar-theme-secodnary:not(.sticked) a,
+nav.navbar.validnavs.navbar-theme-secodnary:not(.sticked) .navbar-nav > li > a {
+	color: var(--ink, #12201a);
+}
+
+nav.navbar.validnavs.navbar-theme-secodnary:not(.sticked) .navbar-toggle i {
+	color: var(--ink, #12201a);
+}
+
+nav.navbar.validnavs.navbar-theme-secodnary:not(.sticked) .logo-display {
+	display: none;
+}
+
+nav.navbar.validnavs.navbar-theme-secodnary:not(.sticked) .logo-scrolled {
+	display: inline-block;
+}
+
+/* ==============================================================
+   SPRA 3D Hero — ported from hero.html (design source)
+   Scoped under #spra-hero so it cannot leak into the rest of the
+   existing theme (style.css / validnavs.css / variant.css).
+   ============================================================== */
+#spra-hero {
+	--f-unb: 'Unbounded', sans-serif;
+	--f-man: 'Manrope', sans-serif;
+	--f-mono: 'IBM Plex Mono', monospace;
+	--bg: #f1f5f1;
+	--ink: #12201a;
+	--acc: #0f9d6a;
+	--mut: #7f8b83;
+	height: 330vh;
+	position: relative;
+	margin-top: -95px;
+	background: radial-gradient(920px 640px at 66% 36%, rgba(15, 157, 106, .10), transparent 62%), var(--bg);
+	color: var(--ink);
+	font-family: var(--f-man);
+}
+
+#spra-hero .stage {
+	position: sticky;
+	top: 0;
+	height: 100vh;
+	height: 100svh;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+#spra-hero .webgl {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+}
+
+#spra-hero .bgfx {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	pointer-events: none;
+	background-image: linear-gradient(rgba(18, 32, 26, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(18, 32, 26, .045) 1px, transparent 1px);
+	background-size: 80px 80px;
+	-webkit-mask-image: radial-gradient(ellipse at 58% 42%, #000 25%, transparent 80%);
+	mask-image: radial-gradient(ellipse at 58% 42%, #000 25%, transparent 80%);
+}
+
+#spra-hero .ui {
+	position: absolute;
+	inset: 0;
+	z-index: 3;
+	pointer-events: none;
+	display: flex;
+	flex-direction: column;
+}
+
+#spra-hero .ui a,
+#spra-hero .ui .btn {
+	pointer-events: auto;
+}
+
+#spra-hero .ghost {
+	position: absolute;
+	top: 3%;
+	right: -2%;
+	font-family: var(--f-unb);
+	font-weight: 800;
+	font-size: clamp(8rem, 24vw, 23rem);
+	line-height: 1;
+	color: transparent;
+	-webkit-text-stroke: 1px rgba(18, 32, 26, .09);
+	z-index: 1;
+	pointer-events: none;
+	text-transform: lowercase;
+}
+
+#spra-hero .btn {
+	display: inline-flex;
+	align-items: center;
+	gap: .6em;
+	font-family: var(--f-mono);
+	text-transform: uppercase;
+	letter-spacing: .14em;
+	font-size: .76rem;
+	padding: .95em 1.7em;
+	border-radius: 100px;
+	text-decoration: none;
+	border: 1px solid transparent;
+	cursor: pointer;
+	box-shadow: none !important;
+	overflow: visible;
+	background: transparent;
+	transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s, background .3s, color .3s, border-color .3s;
+}
+
+#spra-hero .btn:hover {
+	background: transparent;
+}
+
+#spra-hero .btn:focus,
+#spra-hero .btn.active {
+	border-radius: 100px;
+	border: 1px solid transparent;
+}
+
+#spra-hero .btn .ar {
+	transition: transform .3s;
+}
+
+#spra-hero .btn:hover .ar {
+	transform: translate(3px, -3px);
+}
+
+#spra-hero .btn-primary {
+	background: var(--acc);
+	color: #fff;
+}
+
+#spra-hero .btn-primary:hover {
+	background: var(--acc);
+	transform: translateY(-3px);
+	box-shadow: 0 16px 44px rgba(15, 157, 106, .32) !important;
+}
+
+#spra-hero .btn-ghost {
+	border-color: rgba(18, 32, 26, .25);
+	color: var(--ink);
+}
+
+#spra-hero .btn-ghost:hover {
+	border-color: var(--acc);
+	color: var(--acc);
+	transform: translateY(-3px);
+}
+
+#spra-hero [data-reveal] {
+	opacity: 0;
+	transform: translateY(26px);
+	transition: opacity .9s ease, transform .9s cubic-bezier(.19, .75, .26, 1);
+	transition-delay: var(--d, 0s);
+}
+
+#spra-hero [data-reveal].in {
+	opacity: 1;
+	transform: none;
+}
+
+#spra-hero .wave-text span {
+	display: inline-block;
+	transform: translateY(1.3em);
+	opacity: 0;
+	transition: transform .8s cubic-bezier(.16, .8, .24, 1), opacity .5s ease;
+}
+
+#spra-hero .wave-text.in span {
+	transform: translateY(0);
+	opacity: 1;
+}
+
+#spra-hero .eyebrow {
+	font-family: var(--f-mono);
+	font-size: .68rem;
+	letter-spacing: .3em;
+	text-transform: uppercase;
+	color: var(--acc);
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 12px;
+	margin-bottom: 22px;
+}
+
+#spra-hero .eyebrow::before {
+	content: '';
+	width: 36px;
+	height: 1px;
+	background: currentColor;
+}
+
+#spra-hero h1 {
+	font-family: var(--f-unb);
+	font-weight: 700;
+	line-height: 1.06;
+	text-transform: uppercase;
+	font-size: clamp(2rem, 5.8vw, 5.4rem);
+	color: var(--ink);
+}
+
+#spra-hero h1 .line {
+	display: block;
+}
+
+#spra-hero h1 .ac {
+	color: var(--acc);
+}
+
+#spra-hero .lead {
+	max-width: 48ch;
+	margin: 20px 0 26px;
+	color: #46554d;
+	line-height: 1.75;
+	font-size: clamp(.94rem, 1.05vw, 1.04rem);
+}
+
+#spra-hero .sub {
+	margin: -14px 0 24px;
+	color: var(--mut);
+	line-height: 1.75;
+	font-size: clamp(.88rem, .98vw, .98rem);
+}
+
+#spra-hero .cta-row {
+	display: flex;
+	gap: 14px;
+	flex-wrap: wrap;
+}
+
+#spra-hero .cols {
+	flex: 1;
+	display: grid;
+	grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+	gap: 3vw;
+	align-items: end;
+	padding: clamp(120px, 14vh, 150px) clamp(20px, 4vw, 56px) clamp(52px, 8vh, 96px);
+}
+
+#spra-hero .layers {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+	padding-bottom: 8px;
+}
+
+#spra-hero .layer {
+	border-left: 2px solid rgba(18, 32, 26, .15);
+	padding-left: 16px;
+	opacity: .35;
+	transition: opacity .5s, transform .5s, border-color .5s;
+}
+
+#spra-hero .layer b {
+	font-family: var(--f-mono);
+	font-size: .62rem;
+	letter-spacing: .24em;
+	display: block;
+	opacity: .7;
+}
+
+#spra-hero .layer strong {
+	font-family: var(--f-unb);
+	font-weight: 700;
+	font-size: clamp(.88rem, 1.25vw, 1.1rem);
+	text-transform: uppercase;
+	display: block;
+	margin: 4px 0 2px;
+}
+
+#spra-hero .layer span {
+	font-size: .82rem;
+	color: var(--mut);
+}
+
+#spra-hero .layer.on {
+	opacity: 1;
+	border-color: var(--acc);
+	transform: translateX(8px);
+}
+
+#spra-hero .layer.on strong {
+	color: var(--acc);
+}
+
+#spra-hero .right {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	text-align: right;
+}
+
+#spra-hero .right .cta-row {
+	justify-content: flex-end;
+}
+
+#spra-hero .waveline {
+	width: 170px;
+	height: 16px;
+	overflow: hidden;
+	position: relative;
+	margin-top: 34px;
+	color: var(--acc);
+}
+
+#spra-hero .waveline svg {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 200%;
+	height: 100%;
+	animation: spra-wl 2.6s linear infinite;
+}
+
+#spra-hero .waveline path {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2.4;
+	stroke-linecap: round;
+}
+
+@keyframes spra-wl {
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+#spra-hero .bottom {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
+	gap: 24px;
+	flex-wrap: wrap;
+	padding: 0 clamp(20px, 4vw, 56px) clamp(20px, 3vh, 36px);
+}
+
+#spra-hero .stats {
+	display: flex;
+	gap: clamp(20px, 3.5vw, 58px);
+	flex-wrap: wrap;
+}
+
+#spra-hero .stat b {
+	display: block;
+	font-family: var(--f-unb);
+	font-weight: 700;
+	font-size: clamp(1.1rem, 1.8vw, 1.6rem);
+	color: var(--ink);
+}
+
+#spra-hero .stat span {
+	font-family: var(--f-mono);
+	font-size: .6rem;
+	letter-spacing: .2em;
+	text-transform: uppercase;
+	opacity: .55;
+}
+
+#spra-hero .hint {
+	font-family: var(--f-mono);
+	font-size: .62rem;
+	letter-spacing: .24em;
+	text-transform: uppercase;
+	color: var(--mut);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+}
+
+#spra-hero .eq {
+	display: flex;
+	gap: 3px;
+	align-items: flex-end;
+	height: 20px;
+}
+
+#spra-hero .eq i {
+	width: 4px;
+	height: 100%;
+	background: var(--acc);
+	transform-origin: bottom;
+	animation: spra-eq .85s ease-in-out infinite alternate;
+	border-radius: 2px;
+}
+
+#spra-hero .eq i:nth-child(2) {
+	animation-delay: .12s;
+}
+
+#spra-hero .eq i:nth-child(3) {
+	animation-delay: .24s;
+}
+
+#spra-hero .eq i:nth-child(4) {
+	animation-delay: .36s;
+}
+
+#spra-hero .eq i:nth-child(5) {
+	animation-delay: .48s;
+}
+
+@keyframes spra-eq {
+	from {
+		transform: scaleY(.18);
+	}
+	to {
+		transform: scaleY(1);
+	}
+}
+
+#spra-hero .pct-wrap {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	font-family: var(--f-mono);
+	font-size: .62rem;
+	letter-spacing: .2em;
+	color: var(--acc);
+}
+
+#spra-hero .pct-bar {
+	width: 120px;
+	height: 2px;
+	background: rgba(18, 32, 26, .14);
+	position: relative;
+	overflow: hidden;
+}
+
+#spra-hero .pct-bar i {
+	position: absolute;
+	top: 0;
+	left: 0;
+	height: 100%;
+	width: 0;
+	background: var(--acc);
+}
+
+#spra-hero .hud {
+	position: absolute;
+	font-family: var(--f-mono);
+	font-size: .6rem;
+	letter-spacing: .26em;
+	text-transform: uppercase;
+	z-index: 4;
+	pointer-events: none;
+	line-height: 2;
+	opacity: .55;
+	color: var(--ink);
+}
+
+#spra-hero .hud.tl {
+	top: 120px;
+	left: clamp(20px, 4vw, 56px);
+}
+
+#spra-hero .hud.tr {
+	top: 120px;
+	right: clamp(20px, 4vw, 56px);
+	text-align: right;
+}
+
+#spra-hero .exp {
+	position: absolute;
+	top: 126px;
+	right: clamp(18px, 4vw, 52px);
+	writing-mode: vertical-rl;
+	font-family: var(--f-mono);
+	font-size: .62rem;
+	letter-spacing: .34em;
+	text-transform: uppercase;
+	z-index: 4;
+	pointer-events: none;
+	opacity: .5;
+	color: var(--ink);
+	margin-top: 120px;
+}
+
+#spra-hero .h3d-noise {
+	position: absolute;
+	inset: 0;
+	z-index: 5;
+	pointer-events: none;
+	opacity: .05;
+	mix-blend-mode: multiply;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	background-size: 280px;
+}
+
+@media (max-width: 900px) {
+	#spra-hero {
+		height: 240vh;
+	}
+
+	#spra-hero .hud,
+	#spra-hero .exp {
+		display: none;
+	}
+
+	#spra-hero .cols {
+		grid-template-columns: 1fr;
+	}
+
+	#spra-hero .right {
+		align-items: flex-start;
+		text-align: left;
+	}
+
+	#spra-hero .right .cta-row {
+		justify-content: flex-start;
+	}
+
+	#spra-hero .eyebrow {
+		justify-content: flex-start;
+	}
+
+	#spra-hero .layers {
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: 12px;
+	}
+
+	#spra-hero .ghost {
+		font-size: 36vw;
+		top: auto;
+		bottom: 38%;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#spra-hero *,
+	#spra-hero *::before,
+	#spra-hero *::after {
+		animation-duration: .001s !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: .001s !important;
+	}
+}

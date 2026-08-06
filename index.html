@@ -28,9 +28,11 @@
     <link href="assets/css/unit-test.css" rel="stylesheet" />
     <link href="assets/css/style.css" rel="stylesheet" />
     <link href="variant.css" rel="stylesheet" />
+    <link href="assets/css/spra-hero.css" rel="stylesheet" />
     <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
         integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
         referrerpolicy="no-referrer" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
     <!-- ========== End Stylesheet ========== -->
     </link>
 </head>
@@ -99,9 +101,70 @@
         <!-- End Navigation -->
     </header>
     <!-- End Header -->
-    <!-- Start Banner Area 
+    <!-- Start 3D Hero
     ============================================= -->
-    <div class="banner-area bg-gray banner-style-three-area overflow-hidden">
+    <section id="spra-hero" aria-label="Hero">
+        <div class="stage">
+            <div class="bgfx"></div>
+            <span class="ghost">spra</span>
+
+            <div class="ui">
+                <div class="cols">
+                    <div class="layers" data-reveal>
+                        <div class="layer"><b>LAYER 01</b><strong>Government</strong><span>workflow &amp; ERP platforms</span></div>
+                        <div class="layer"><b>LAYER 02</b><strong>Enterprise</strong><span>custom software &amp; CRM</span></div>
+                        <div class="layer"><b>LAYER 03</b><strong>Cloud</strong><span>Azure, AWS &amp; DevOps</span></div>
+                        <div class="layer"><b>LAYER 04</b><strong>Data</strong><span>analytics &amp; decision support</span></div>
+                    </div>
+
+                    <div class="right">
+                        <p class="eyebrow" data-reveal>spra tech solutions — innovate. integrate. elevate.</p>
+                        <h1>
+                            <span class="line wave-text">Building scalable</span>
+                            <span class="line wave-text">digital ecosystems</span>
+                            <span class="line wave-text ac">for government &amp; enterprise</span>
+                        </h1>
+                        <p class="lead" data-reveal style="--d:.25s">Enterprise-grade software, digital transformation, and IT consulting solutions — from ERP automation and grievance management to cloud, CRM, and custom platforms.</p>
+                        <p class="sub" data-reveal style="--d:.3s">From ERP automation for industrial authorities to grievance redressal systems and project monitoring — we deliver technology that powers public sector transformation.</p>
+                        <div class="cta-row" data-reveal style="--d:.35s">
+                            <a href="#services" class="btn btn-primary">Explore Our Solutions <span class="ar">&#8599;</span></a>
+                            <a href="#case-studies" class="btn btn-ghost">View Case Studies</a>
+                            <a href="#contact" class="btn btn-ghost">Contact Us</a>
+                        </div>
+                        <span class="waveline" data-reveal style="--d:.45s">
+                            <svg viewBox="0 0 720 16"><path d="M0 8 Q11 0 22.5 8 T45 8 T67.5 8 T90 8 T112.5 8 T135 8 T157.5 8 T180 8 T202.5 8 T225 8 T247.5 8 T270 8 T292.5 8 T315 8 T337.5 8 T360 8 T382.5 8 T405 8 T427.5 8 T450 8 T472.5 8 T495 8 T517.5 8 T540 8 T562.5 8 T585 8 T607.5 8 T630 8 T652.5 8 T675 8 T697.5 8 T720 8"/></svg>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="bottom">
+                    <div class="stats" data-reveal>
+                        <div class="stat"><b>20+</b><span>years of delivery</span></div>
+                        <div class="stat"><b>09</b><span>framework pillars</span></div>
+                        <div class="stat"><b>99.98%</b><span>uptime</span></div>
+                    </div>
+                    <div class="hint" data-reveal>
+                        scroll — the stack rises
+                        <span class="eq"><i></i><i></i><i></i><i></i><i></i></span>
+                    </div>
+                    <div class="pct-wrap" data-reveal>
+                        DEPTH
+                        <span class="pct-bar"><i class="js-fill"></i></span>
+                        <span class="js-num">000%</span>
+                    </div>
+                </div>
+            </div>
+
+            <span class="hud tl" data-reveal>PROVEN GOVERNMENT EXPERTISE<br>SECURE &middot; SCALABLE PLATFORMS</span>
+            <span class="hud tr" data-reveal>SERVING MILLIONS OF CITIZENS<br>GOVERNMENT &middot; ENTERPRISE</span>
+            <span class="exp">spra — one pulse</span>
+        </div>
+        <div class="h3d-noise"></div>
+    </section>
+    <!-- End 3D Hero -->
+    <!-- Start Banner Area (kept hidden for legacy JS)
+    ============================================= -->
+    <div class="banner-area bg-gray banner-style-three-area overflow-hidden" style="display:none">
         <!-- Slider main container -->
         <div class="banner-style-two-carousel">
             <!-- Additional required wrapper -->
@@ -2290,6 +2353,8 @@
     <script src="assets/js/ScrollTrigger.min.js"></script>
     <script src="assets/js/SplitText.min.js"></script>
     <script src="assets/js/main.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="assets/js/spra-hero.js"></script>
     <script>
 
         // Client and partner logo reveal - styles remain inline on the logo elements.
